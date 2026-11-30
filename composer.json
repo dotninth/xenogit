@@ -40,10 +40,13 @@
   },
   "require-dev": {
     "driftingly/rector-laravel": "^2.7",
+    "heyosseus/phpstan-sloppy": "^1.1",
+    "larastan/larastan": "^3.15",
     "laravel-zero/framework": "^13.1",
     "laravel/pint": "^1.32.3",
     "mockery/mockery": "^1.6.15",
     "pestphp/pest": "^5.3.7",
+    "phpstan/phpstan": "^2.3",
     "rector/rector": "^2.9",
     "tightenco/duster": "^3.4"
   },

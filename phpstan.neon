@@ -1,0 +1,13 @@
+includes:
+    - vendor/heyosseus/phpstan-sloppy/extension.neon
+    - vendor/larastan/larastan/extension.neon
+    - vendor/nesbot/carbon/extension.neon
+    - phar://phpstan.phar/conf/bleedingEdge.neon
+
+parameters:
+    paths:
+        - app
+        - bootstrap/app.php
+        - config
+
+    level: max
