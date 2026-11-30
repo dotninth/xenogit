@@ -2,9 +2,7 @@
 
 ## Backlog
 
-- [ ] Consider switching from PHP to Zig or Go
 - [ ] Let users select files
-- [ ] Accept all `git commit` flags
 - [ ] Let users edit the default prompt
 
 ## [v3.0.0]
@@ -40,3 +38,8 @@
 
 - [x] Switch from OpenAI models to Google's Gemini 2.0 Flash
 - [x] Update prompts to use Laravel Prompts
+
+## Considered but not pursued
+
+- Switch from PHP to Zig or Go
+- Accept all `git commit` flags
