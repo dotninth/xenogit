@@ -22,7 +22,7 @@ enum GeminiModels: string
     case GEMINI_4_HYDROGEN = 'gemini-4-hydrogen';
     case GEMINI_4_ARGON = 'gemini-4-argon';
 
-    public const DEFAULT_MODEL = self::GEMINI_31_FLASH_LITE;
+    public const self DEFAULT_MODEL = self::GEMINI_31_FLASH_LITE;
 
     /**
      * Lists CLI model IDs after stripping suffixes of the form `-word-NN-NN`.
