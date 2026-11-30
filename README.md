@@ -98,15 +98,6 @@ Gemini 4 models do not support `--temperature`. Xenogit uses `0.3` by default fo
 
 <br>
 
-## Contribute a change
-
-1. Fork and clone the repository, then create a branch for your change.
-2. Run `composer install` in the clone.
-3. Follow the [project conventions](CONVENTIONS.md) and run the unit tests with `vendor/bin/pest --testsuite=Unit`.
-4. Push your branch to your fork and open a pull request against `main`. Describe what changed and how you tested it.
-
-<br>
-
 ## License
 
 Xenogit uses the [MIT License](LICENSE.md).
