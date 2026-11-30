@@ -25,7 +25,10 @@ final class ConfigApiKey extends Command
     protected $description = 'Configure the API key in the .env file';
 
     /**
-     * Appends the supplied `API_KEY` entry to the `.env` beside the running PHAR. Creates the file if it does not exist.
+     * Appends an `API_KEY` entry to the `.env` beside the running PHAR without replacing existing entries.
+     * Creates the file if it does not exist. Without a running PHAR, the path resolves to `/.env`.
+     *
+     * @return void No value is returned.
      */
     public function handle(): void
     {

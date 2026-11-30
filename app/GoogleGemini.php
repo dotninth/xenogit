@@ -17,40 +17,34 @@ final readonly class GoogleGemini
     private const string API_ACTION = 'generateContent';
 
     /**
-     * The model used in the request URL and to choose generation settings.
+     * @var GeminiModels The model used in the request URL and to choose generation settings.
      */
     private GeminiModels $model;
 
     /**
-     * The sampling temperature. Requests for Gemini 4 omit this setting.
+     * @var float The sampling temperature. Requests for Gemini 4 omit this setting.
      */
     private float $temperature;
 
     /**
-     * The output token limit sent in the generation settings.
+     * @var int The output token limit sent in the generation settings.
      */
     private int $maxTokens;
 
     /**
      * Stores credentials and generation settings. Resolves model-specific defaults before any request.
      *
-     * @param  string  $apiKey  The Gemini API key used to authenticate requests.
+     * @param  string  $apiKey  The Gemini API key stored for use in request URLs.
      * @param  GeminiModels|null  $model  The model to call, or null to use `GeminiModels::DEFAULT_MODEL`.
      * @param  float|null  $temperature  The sampling temperature, or null to use 0.3.
      * @param  int|null  $maxTokens  The output token limit. Zero or null uses the model's default.
-     * @param  string|null  $thinking  The thinking level to send, or null to omit it.
+     * @param  string|null  $thinking  The stored thinking level. Requests omit it if the value is null, an empty string, or '0'.
      */
     public function __construct(
-        /**
-         * The Gemini API key.
-         */
         private string $apiKey,
         ?GeminiModels $model = null,
         ?float $temperature = null,
         ?int $maxTokens = null,
-        /**
-         * The thinking level sent to Gemini, or null to omit the thinking configuration.
-         */
         private ?string $thinking = null
     ) {
         $this->model = $model ?: GeminiModels::DEFAULT_MODEL;
@@ -62,7 +56,7 @@ final readonly class GoogleGemini
      * Posts the prompt to Gemini with a 180-second request timeout.
      *
      * @param  array<array{role: string, content: string}>  $messages  The system instructions and user prompt to send.
-     * @return string The first text part of the first candidate, or an empty string if the field is absent.
+     * @return string The text field of the first part of the first candidate, or an empty string if the field is absent.
      *
      * @throws ConnectionException If the request cannot connect or times out.
      * @throws RequestException If Gemini responds with a client or server error.
