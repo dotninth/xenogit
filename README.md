@@ -13,7 +13,7 @@ Xenogit sends your staged Git diff to Google Gemini to draft a one-line commit m
 
 ## Install Xenogit
 
-You need Git and PHP 8.2 or later with the Phar and zlib extensions.
+You need Git and PHP 8.4.1 or later with the Phar and zlib extensions.
 
 To install with Composer, run:
 
