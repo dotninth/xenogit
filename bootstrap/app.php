@@ -1,5 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Foundation\Exceptions\Handler;
 use LaravelZero\Framework\Application;
 
 /*
@@ -29,13 +34,13 @@ $app = new Application(
 */
 
 $app->singleton(
-    Illuminate\Contracts\Console\Kernel::class,
+    Kernel::class,
     LaravelZero\Framework\Kernel::class
 );
 
 $app->singleton(
-    Illuminate\Contracts\Debug\ExceptionHandler::class,
-    Illuminate\Foundation\Exceptions\Handler::class
+    ExceptionHandler::class,
+    Handler::class
 );
 
 /*

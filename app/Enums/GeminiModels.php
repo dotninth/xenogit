@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Enums;
 
 enum GeminiModels: string
@@ -30,7 +32,7 @@ enum GeminiModels: string
     public static function casesForCli(): array
     {
         return array_map(
-            fn (self $case) => preg_replace('/-\w+-\d{2}-\d{2}$/', '', $case->value),
+            fn (self $case): ?string => preg_replace('/-\w+-\d{2}-\d{2}$/', '', $case->value),
             self::cases()
         );
     }

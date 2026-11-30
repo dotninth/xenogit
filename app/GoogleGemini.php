@@ -1,50 +1,41 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App;
 
 use App\Enums\GeminiModels;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 
-class GoogleGemini
+final class GoogleGemini
 {
-    protected const API_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
+    private const API_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
 
-    protected const API_ACTION = 'generateContent';
+    private const API_ACTION = 'generateContent';
 
     /**
      * The Gemini API key.
      *
      * @var string
      */
-    protected $apiKey;
+    private $apiKey;
 
     /**
      * The model used in the request URL and to choose generation settings.
-     *
-     * @var GeminiModels|null
      */
-    protected ?GeminiModels $model;
+    private ?GeminiModels $model;
 
     /**
      * The sampling temperature. Requests for Gemini 4 omit this setting.
-     *
-     * @var float|null
      */
-    protected ?float $temperature;
+    private ?float $temperature;
 
     /**
      * The output token limit sent in the generation settings.
-     *
-     * @var int|null
      */
-    protected ?int $maxTokens;
-
-    /**
-     * The thinking level sent to Gemini, or null to omit the thinking configuration.
-     *
-     * @var string|null
-     */
-    protected ?string $thinking;
+    private ?int $maxTokens;
 
     /**
      * Stores credentials and generation settings. Resolves model-specific defaults before any request.
@@ -60,13 +51,15 @@ class GoogleGemini
         ?GeminiModels $model = null,
         ?float $temperature = null,
         ?int $maxTokens = null,
-        ?string $thinking = null
+        /**
+         * The thinking level sent to Gemini, or null to omit the thinking configuration.
+         */
+        private ?string $thinking = null
     ) {
         $this->apiKey = $apiKey;
         $this->model = $model ?: GeminiModels::DEFAULT_MODEL;
         $this->temperature = $temperature ?: 0.3;
         $this->maxTokens = $maxTokens ?: $this->getDefaultMaxTokens();
-        $this->thinking = $thinking;
     }
 
     /**
@@ -75,8 +68,8 @@ class GoogleGemini
      * @param  array<array{role: string, content: string}>  $messages  The system instructions and user prompt to send.
      * @return string The first text part of the first candidate, or an empty string if the field is absent.
      *
-     * @throws \Illuminate\Http\Client\ConnectionException If the request cannot connect or times out.
-     * @throws \Illuminate\Http\Client\RequestException If Gemini responds with a client or server error.
+     * @throws ConnectionException If the request cannot connect or times out.
+     * @throws RequestException If Gemini responds with a client or server error.
      */
     public function generate(array $messages): string
     {
@@ -111,7 +104,7 @@ class GoogleGemini
      *     }
      * } The generation settings and any system instructions or user content.
      */
-    protected function prepareData(array $messages): array
+    private function prepareData(array $messages): array
     {
         $data = [];
 
@@ -152,7 +145,7 @@ class GoogleGemini
      *
      * @return int 32,768 for Carbon and Argon, 65,536 for Gemini 2.5 Pro and models with thinking levels other than Carbon and Argon, or 100 otherwise.
      */
-    protected function getDefaultMaxTokens(): int
+    private function getDefaultMaxTokens(): int
     {
         if (in_array($this->model, [GeminiModels::GEMINI_4_CARBON, GeminiModels::GEMINI_4_ARGON], true)) {
             return 32768;

@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Commands;
 
 use LaravelZero\Framework\Commands\Command;
 use Phar;
 
-class ConfigApiKey extends Command
+final class ConfigApiKey extends Command
 {
     /**
      * The signature of the command.
@@ -24,10 +26,8 @@ class ConfigApiKey extends Command
 
     /**
      * Appends the supplied `API_KEY` entry to the `.env` beside the running PHAR. Creates the file if it does not exist.
-     *
-     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         $binaryDir = Phar::running(false);
         $envFilePath = pathinfo($binaryDir, PATHINFO_DIRNAME) . '/.env';
