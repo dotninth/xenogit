@@ -63,6 +63,17 @@
       "Tests\\": "tests/"
     }
   },
+  "scripts": {
+    "fix": ["rector", "duster fix"],
+    "lint": [
+      "rector --dry-run",
+      "duster lint",
+      "phpstan analyse",
+      "@type-coverage"
+    ],
+    "type-coverage": "pest --type-coverage --min=100",
+    "test": "pest"
+  },
   "config": {
     "preferred-install": "dist",
     "sort-packages": true,
