@@ -9,18 +9,11 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 
-final class GoogleGemini
+final readonly class GoogleGemini
 {
-    private const API_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
+    private const string API_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
 
-    private const API_ACTION = 'generateContent';
-
-    /**
-     * The Gemini API key.
-     *
-     * @var string
-     */
-    private $apiKey;
+    private const string API_ACTION = 'generateContent';
 
     /**
      * The model used in the request URL and to choose generation settings.
@@ -47,7 +40,10 @@ final class GoogleGemini
      * @param  string|null  $thinking  The thinking level to send, or null to omit it.
      */
     public function __construct(
-        string $apiKey,
+        /**
+         * The Gemini API key.
+         */
+        private string $apiKey,
         ?GeminiModels $model = null,
         ?float $temperature = null,
         ?int $maxTokens = null,
@@ -56,7 +52,6 @@ final class GoogleGemini
          */
         private ?string $thinking = null
     ) {
-        $this->apiKey = $apiKey;
         $this->model = $model ?: GeminiModels::DEFAULT_MODEL;
         $this->temperature = $temperature ?: 0.3;
         $this->maxTokens = $maxTokens ?: $this->getDefaultMaxTokens();
