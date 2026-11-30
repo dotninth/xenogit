@@ -32,7 +32,7 @@ enum GeminiModels: string
     public static function casesForCli(): array
     {
         return array_map(
-            fn (self $case): ?string => preg_replace('/-\w+-\d{2}-\d{2}$/', '', $case->value),
+            fn (self $case): string => preg_replace('/-\w+-\d{2}-\d{2}$/', '', $case->value) ?? $case->value,
             self::cases()
         );
     }

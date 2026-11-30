@@ -8,6 +8,7 @@ use App\Enums\GeminiModels;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
+use UnexpectedValueException;
 
 final readonly class GoogleGemini
 {
@@ -18,24 +19,24 @@ final readonly class GoogleGemini
     /**
      * The model used in the request URL and to choose generation settings.
      */
-    private ?GeminiModels $model;
+    private GeminiModels $model;
 
     /**
      * The sampling temperature. Requests for Gemini 4 omit this setting.
      */
-    private ?float $temperature;
+    private float $temperature;
 
     /**
      * The output token limit sent in the generation settings.
      */
-    private ?int $maxTokens;
+    private int $maxTokens;
 
     /**
      * Stores credentials and generation settings. Resolves model-specific defaults before any request.
      *
      * @param  string  $apiKey  The Gemini API key used to authenticate requests.
      * @param  GeminiModels|null  $model  The model to call, or null to use `GeminiModels::DEFAULT_MODEL`.
-     * @param  float|null  $temperature  The sampling temperature. Zero or null uses 0.3.
+     * @param  float|null  $temperature  The sampling temperature, or null to use 0.3.
      * @param  int|null  $maxTokens  The output token limit. Zero or null uses the model's default.
      * @param  string|null  $thinking  The thinking level to send, or null to omit it.
      */
@@ -53,7 +54,7 @@ final readonly class GoogleGemini
         private ?string $thinking = null
     ) {
         $this->model = $model ?: GeminiModels::DEFAULT_MODEL;
-        $this->temperature = $temperature ?: 0.3;
+        $this->temperature = $temperature ?? 0.3;
         $this->maxTokens = $maxTokens ?: $this->getDefaultMaxTokens();
     }
 
@@ -65,6 +66,7 @@ final readonly class GoogleGemini
      *
      * @throws ConnectionException If the request cannot connect or times out.
      * @throws RequestException If Gemini responds with a client or server error.
+     * @throws UnexpectedValueException If the candidate text is present but not a string.
      */
     public function generate(array $messages): string
     {
@@ -81,7 +83,10 @@ final readonly class GoogleGemini
             data: $this->prepareData(messages: $messages)
         )->throw();
 
-        return $response->json('candidates.0.content.parts.0.text', '');
+        $text = $response->json('candidates.0.content.parts.0.text', '');
+        throw_unless(is_string($text), UnexpectedValueException::class, 'Gemini returned invalid candidate text.');
+
+        return $text;
     }
 
     /**
@@ -92,9 +97,9 @@ final readonly class GoogleGemini
      *     system_instruction?: array{parts: list<array{text: string}>},
      *     contents?: list<array{parts: list<array{text: string}>}>,
      *     generationConfig: array{
-     *         maxOutputTokens: int|null,
+     *         maxOutputTokens: int,
      *         responseMimeType: 'text/plain',
-     *         temperature?: float|null,
+     *         temperature?: float,
      *         thinkingConfig?: array{thinkingLevel: string}
      *     }
      * } The generation settings and any system instructions or user content.

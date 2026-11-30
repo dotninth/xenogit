@@ -135,9 +135,9 @@ final class Commit extends Command
             return null;
         }
 
-        $temperature = (float) $temperatureOption;
+        $temperature = is_numeric($temperatureOption) ? (float) $temperatureOption : null;
 
-        throw_if(! is_float($temperatureOption) || $temperature < 0 || $temperature > 2, Exception::class, 'Temperature must be a positive float between 0 and 2!');
+        throw_if($temperature === null || $temperature < 0 || $temperature > 2, Exception::class, 'Temperature must be a number between 0 and 2!');
 
         return $temperature;
     }
@@ -214,10 +214,11 @@ final class Commit extends Command
      */
     private function generateCommitMessage(): void
     {
-        throw_if(config('gemini.api_key') === null, Exception::class, 'API_KEY is not set!');
+        $apiKey = config('gemini.api_key');
+        throw_if(! is_string($apiKey) || mb_trim($apiKey) === '', Exception::class, 'API_KEY is not set!');
 
         $googleGemini = new GoogleGemini(
-            apiKey: config('gemini.api_key'),
+            apiKey: $apiKey,
             model: $this->model,
             temperature: $this->temperature,
             maxTokens: $this->maxTokens,
@@ -270,7 +271,7 @@ final class Commit extends Command
      */
     private function askWhatToDoWithCommit(): string
     {
-        return select(
+        $action = select(
             label: 'Do you want to modify it?',
             options: [
                 self::MODIFY_COMMIT => 'Yes',
@@ -279,6 +280,10 @@ final class Commit extends Command
             ],
             default: self::ACCEPT_COMMIT
         );
+
+        throw_unless(is_string($action), Exception::class, 'Invalid commit action.');
+
+        return $action;
     }
 
     /**
